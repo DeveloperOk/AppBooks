@@ -53,22 +53,14 @@ fun BooksNavigation(activityFinisher: () -> Unit){
 
             entry<BooksNavigationScreens.BookListScreenRoute> {
                 BookListScreen(navigateToBookDetailScreen = { appBook ->
-                    val gson = Gson()
-                    val appBookSerialized = gson.toJson(appBook)
-                    backStack.add(BooksNavigationScreens.BookDetailScreenRoute(appBookSerialized = appBookSerialized))
+                    backStack.add(BooksNavigationScreens.BookDetailScreenRoute(primaryIsbn13 = appBook.primaryIsbn13))
                 })
             }
 
 
             entry<BooksNavigationScreens.BookDetailScreenRoute> { bookDetailScreenRoute ->
 
-                val appBook: AppBook = remember {
-                    val gson = Gson()
-                    val appBook = gson.fromJson(bookDetailScreenRoute.appBookSerialized, AppBook::class.java)
-                    appBook
-                }
-
-                val bookDetailScreenData: BookDetailScreenData = BookDetailScreenData(appBook = appBook)
+                val bookDetailScreenData: BookDetailScreenData = BookDetailScreenData(primaryIsbn13 = bookDetailScreenRoute.primaryIsbn13)
 
                 BookDetailScreen(bookDetailScreenData = bookDetailScreenData)
 

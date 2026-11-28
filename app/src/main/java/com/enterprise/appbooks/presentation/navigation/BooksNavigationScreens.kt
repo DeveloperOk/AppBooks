@@ -20,6 +20,6 @@ sealed interface BooksNavigationScreens {
     object BookListScreenRoute : BooksNavigationScreens, NavKey
 
     @Serializable
-    data class BookDetailScreenRoute(val appBookSerialized: String) : BooksNavigationScreens, NavKey
+    data class BookDetailScreenRoute(val primaryIsbn13: String) : BooksNavigationScreens, NavKey
 
 }

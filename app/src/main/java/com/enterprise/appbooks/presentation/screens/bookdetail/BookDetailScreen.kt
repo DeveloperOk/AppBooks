@@ -33,6 +33,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.constraintlayout.compose.ConstraintLayout
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import com.enterprise.appbooks.R
 import com.enterprise.appbooks.domain.model.AppBook
@@ -49,7 +50,14 @@ fun BookDetailScreen(
     bookDetailScreenData: BookDetailScreenData
 ){
 
-    val appBook = bookDetailScreenData.appBook
+
+    val appBook = bookDetailScreenViewModel.appBook.collectAsStateWithLifecycle()
+
+    LaunchedEffect(true) {
+
+        bookDetailScreenViewModel.getAppBook(bookDetailScreenData.primaryIsbn13)
+
+    }
 
     LazyRow(modifier = Modifier
         .fillMaxSize().background(color = Color.White)){
@@ -61,9 +69,11 @@ fun BookDetailScreen(
 
                 item{
 
-                    MainContent(
-                        bookDetailScreenViewModel = bookDetailScreenViewModel, appBook = appBook,
-                    )
+                    appBook.value?.let { nonNullAppBook ->
+                        MainContent(
+                            bookDetailScreenViewModel = bookDetailScreenViewModel, appBook = nonNullAppBook,
+                        )
+                    }
 
                 }
 

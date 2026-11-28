@@ -47,4 +47,11 @@ class AppRepository @Inject constructor(private val localDataSourceBookDatabase:
 
     }
 
+    fun getAppBook(primaryIsbn13: String): AppBook? {
+
+        return localDataSourceBookDatabase.getBookDao().getAppBook(primaryIsbn13 = primaryIsbn13)
+
+    }
+
+
 }

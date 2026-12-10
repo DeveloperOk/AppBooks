@@ -216,7 +216,7 @@ fun MainBody(modifier: Modifier, mainScreenViewModel:MainScreenViewModel, naviga
             enabled = isMainScreenButtonsEnabled.value,
             onClick = {
 
-                mainScreenViewModel.getBooks(context = context,
+                mainScreenViewModel.getBooks(context = context.applicationContext,
                     showToastWithMessageTextId = { messageTextId ->
 
                         Toast.makeText(
